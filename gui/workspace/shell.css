@@ -1,0 +1,107 @@
+[hidden]{display:none!important}
+#venv-list button.venv-item-name{background:none;border:0;padding:0;font-family:inherit;font-size:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+#venv-list .venv-item-actions,#venv-packages-list .package-actions{flex-shrink:0;white-space:nowrap}
+.work-body .unit:has(>.data-grid){align-self:start}
+.operation-log{max-height:45vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:12px}
+.restore-dialog input{display:block;margin:12px 0}
+:root{--ink:#15253f;--muted:#576880;--line:#d6e0ee;--blue:#235dd7;--subtle:#f4f7fb}
+#switcher,#panes,.restore-dialog{color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;text-align:left}
+#switcher{display:flex;align-items:stretch}
+#switcher strong{align-self:center;font-size:16px;white-space:nowrap}
+.tool-tab{display:flex;align-items:center}
+#switcher button,.subtabs button,.log-head button{font:inherit;cursor:pointer;background:none;color:var(--muted);border:0;white-space:nowrap;padding:0 10px;min-height:30px}
+.subtabs .chosen{box-shadow:inset 0 -3px var(--blue);color:var(--blue)}
+.log-head button:hover{color:var(--blue)}
+.tool-page{background:var(--subtle)}
+.work-body{--gutter:24px;display:grid;grid-template-rows:minmax(0,1fr) auto 138px;grid-template-columns:minmax(0,1fr);height:100%;max-width:1080px;margin:auto;padding-bottom:28px}
+.work-scroll{overflow:auto;scrollbar-width:thin;padding:26px var(--gutter) 0}
+.work-body .split,.restore-dialog .split{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.work-body h2,.restore-dialog h2{font-size:22px;overflow-wrap:anywhere}
+.work-body h3{font-size:16px;font-weight:600}
+.work-card,.restore-dialog{background:white;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:14px}
+.restore-dialog{margin:auto;min-width:380px}
+.restore-dialog::backdrop{background:#15253f52}
+.restore-dialog .split+p,.restore-dialog .split+.split{margin-top:18px}
+.work-body .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;align-items:end}
+.work-body .wide{grid-column:1/-1;min-width:0}
+.work-body .stack{display:grid;gap:12px}
+.work-body .tools,.work-body .field,.work-body .inline,.work-body .flag{display:flex;gap:9px;align-items:center;min-width:0}
+.work-body .tools,.work-body .choices{flex-wrap:wrap}
+.work-body .tools .unit{flex:0 1 auto}
+.work-body .tools{gap:12px}
+.work-body .caption{font-size:13px;display:block;margin-bottom:6px;font-weight:500}
+.work-body .flag{align-self:center}
+.work-body .flag .caption{margin:0;cursor:pointer}
+.work-body small,.work-body .env-note{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.work-body .field+small{margin-top:5px}
+.work-body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select:not(.form-select)),
+.work-body button:not(.tabulator-page,.btn),.restore-dialog button{
+    padding:8px 13px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--ink);
+    font:inherit;font-size:14px;min-height:39px;min-width:0;box-sizing:border-box}
+.work-body :is(input,textarea,select):focus{outline:2px solid #2969e328;border-color:var(--blue)}
+.work-body :is(.field,.wizard) :is(input:not([type=checkbox],[type=radio]),textarea,select){flex:1 1 auto;width:0}
+.work-body input[type=color]{padding:3px!important}
+.work-body input[type=checkbox],.work-body input[type=radio]{width:16px;height:16px;vertical-align:middle;margin-right:3px;cursor:pointer}
+.work-body textarea{resize:vertical}
+.work-body .code{font-family:Consolas,monospace}
+.work-body :is(input,progress){accent-color:var(--blue)}
+.work-body button,.restore-dialog button{cursor:pointer;white-space:nowrap}
+.work-body button:not(:disabled,.btn):hover,.restore-dialog button:hover{border-color:#7399ee;background:#f2f7ff;color:#1755c5}
+.work-body button.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:600}
+.work-body button.primary:not(:disabled):hover{background:#154ab6;color:white}
+.work-body button:disabled,.work-body .inactive{opacity:.52;cursor:default}
+.work-body .inactive button{opacity:1}
+.work-body .toggle{appearance:none;background:#a6b4c6;width:36px!important;height:20px!important;border-radius:14px;padding:3px}
+.work-body .toggle:checked{background:var(--blue)}
+.work-body .toggle:before{content:'';display:block;background:white;width:14px;height:14px;border-radius:50%}
+.work-body .toggle:checked:before{transform:translateX(16px)}
+.work-body .subtabs{display:flex;gap:12px;border-bottom:1px solid var(--line);margin-bottom:15px;overflow:auto}
+.work-body .subtabs button,.work-body .log-head button:not(.stop){border:none;background:none;padding:5px 9px;min-height:34px}
+.work-body .subtabs button{border-radius:0}
+.work-body .subtabs .chosen{color:var(--blue);font-weight:600}
+.side-pages{display:grid;grid-template-columns:clamp(124px,15vw,156px) minmax(0,1fr);gap:22px;align-items:start;scroll-margin-top:16px}
+.side-pages>.fields{min-width:0}
+.side-nav{display:grid;gap:4px;padding-right:12px;border-right:1px solid var(--line);position:sticky;top:0;max-height:calc(100vh - 300px);overflow:auto;scrollbar-width:thin}
+.work-body .side-nav button{background:transparent;color:var(--muted);border:0;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:10px 12px}
+.work-body .side-nav button.chosen,.work-body .side-nav button.chosen:hover{background:var(--blue);color:white;font-weight:600}
+.work-body .log-head{margin:12px var(--gutter);gap:16px}
+.work-body .log-head .task-state{margin-left:auto}
+.work-body .log-head h3,.work-body .log-head .tools{flex-shrink:0}
+.work-body .log-head progress{min-width:0}
+.work-body .log-head button:not(.stop){color:var(--muted);font-size:13px}
+.work-body .log-head .stop{min-height:34px;padding:5px 13px}
+.work-body .task-log,.work-body .log{margin:0;overflow:auto;background:#152239;color:#e4eefb;border-radius:10px;padding:16px 19px;font:13px/1.65 Consolas,"Microsoft YaHei UI",monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.work-body .log{min-height:138px;max-height:32vh}
+.work-body .task-log{margin-inline:var(--gutter);scrollbar-width:thin;line-height:21px;padding:13px 18px 15px}
+.work-body .task-log:empty::before{color:#aebed4;content:"等待运行"}
+.work-body .main-actions{margin-top:20px;border-top:1px solid #e6ecf5;padding-top:17px;gap:14px}
+.work-body progress{display:block;flex:1;height:12px;min-width:64px;width:100%}
+.work-body .task-state{font-size:13px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.work-body .tip:not(:empty){margin-top:12px;overflow-wrap:anywhere}
+.work-body .bad{color:#be3535}
+.work-body .ok{color:#087252}
+.work-body .pending{color:#925106}
+.work-body .wizard{display:grid;gap:0;color:var(--text-color);line-height:normal}
+.wizard .form-label{margin-bottom:6px}
+.wizard .form-label+.tools{margin-bottom:20px;gap:12px}
+.wizard>.tools{gap:4px}
+.wizard .packages{margin-top:20px;min-height:21px;overflow-wrap:anywhere}
+.wizard .packages .no-dependencies{color:green}
+.wizard .packages span{color:var(--text-secondary)}
+.wizard .packages div+div{margin-top:5px}
+.work-body .packages span,.work-body output{overflow-wrap:anywhere}
+.work-body .preview{max-width:100%;max-height:320px}
+.work-body details summary{cursor:pointer}
+.work-body hr{border:0;border-top:1px solid var(--line)}
+.work-body :is(details[open] summary,h3+.fields){margin-block:8px}
+.work-body .data-grid{margin-top:10px;border-radius:9px;border:1px solid var(--line);font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;background:white}
+.data-grid :is(.tabulator-header,.tabulator-col,.tabulator-footer){background:var(--subtle)!important;color:var(--ink);border-color:var(--line)!important}
+.data-grid .tabulator-header .tabulator-col .tabulator-col-content,.data-grid .tabulator-row .tabulator-cell{padding:10px 12px;border-right:0}
+.data-grid .tabulator-cell{vertical-align:middle}
+.data-grid .tabulator-row{color:var(--ink);background:white;border-bottom:1px solid #edf1f7}
+.data-grid .tabulator-row:hover{background:#f3f7ff}
+.data-grid .tabulator-row.tabulator-selected{background:#e3eeff}
+.work-body .inline button.mini{font-size:13px;min-height:28px;padding:2px 9px;color:var(--blue);border-radius:6px}
+@media(max-width:800px){.work-body{--gutter:16px;padding-bottom:16px}.work-scroll{padding-top:16px}.work-card{padding:15px}.work-body .fields{gap:12px}.work-body .field button{padding-inline:8px}.side-pages{gap:12px}}
+@media(max-width:640px){.work-body .fields{grid-template-columns:minmax(0,1fr)}}
+

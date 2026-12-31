@@ -1,0 +1,86 @@
+/* 页面缩放和侧栏共用控件所在区域的宽度。 */
+.work-body .side-nav{max-height:max(120px,calc(100vh - 420px))}
+@media(max-height:760px){
+    .work-body .side-nav{gap:2px}
+    .work-body .side-nav button{padding-block:6px;min-height:34px}
+    .work-body .work-card:has(.side-pages){padding-block:14px}
+    .work-body .work-card:has(.side-pages) .main-actions{margin-top:12px;padding-top:9px}
+}
+.work-body .main-actions:has(.stop:enabled){position:sticky;bottom:0;z-index:15;background:white;padding-block:8px}
+.work-scroll:has(.stop:enabled){scroll-padding-bottom:60px}
+.work-body .fields{container-type:inline-size;min-width:0}
+.work-body .unit>.field:has(>input[type=range]){flex-wrap:wrap}
+.work-body .unit>.field:has(>input[type=range])>input[type=range]{min-width:75px}
+.work-body .field.choices>button{overflow:hidden;text-overflow:ellipsis}
+.work-body .unit>label.caption{overflow-wrap:anywhere}
+.work-body .stack:not(:empty)+button{margin-top:8px}
+.work-body .fields.custom-grid{grid-template-columns:var(--tracks)}
+.work-body :is(.fields,.stack,.tools) > *{min-width:0}
+.work-body .stack{grid-template-columns:minmax(0,1fr)}
+.work-body .side-label{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr);align-items:center;gap:6px 12px}
+.side-label small{grid-column:2}
+.work-body .side-label>.caption{margin:0}
+@container (max-width:545px){
+    .work-body .fields:not(.keep-grid)>*{grid-column:1/-1!important;grid-row:auto!important}
+    .work-body .side-label{display:block}
+    .work-body .side-label>.caption{margin-bottom:6px}
+    .work-body .field:has(>input[type=date]){flex-wrap:wrap}
+}
+.work-body .layers{display:grid}
+.layers>*{grid-area:1/1!important}
+.work-body .split-panes{display:grid;grid-template-columns:minmax(0,calc(var(--portion) - 7px)) 14px minmax(0,1fr);align-items:stretch;min-height:100px}
+.work-body .split-panes>*{grid-column:auto;min-width:0;min-height:0;overflow:auto}
+.work-body .split-panes.vertical{height:100%;grid-template-columns:100%;grid-template-rows:minmax(0,calc(var(--portion) - 7px)) 14px minmax(0,1fr)}
+.work-body .split-panes>input[type=range]{appearance:none;width:100%;height:100%;margin:0;border:0;border-radius:0;background:linear-gradient(to right,transparent 42%,var(--line) 42% 58%,transparent 58%);touch-action:none;cursor:col-resize;padding:0}
+.split-panes>input::-webkit-slider-thumb{appearance:none}
+.work-body .split-panes.vertical>input[type=range]{background:linear-gradient(transparent 42%,var(--line) 42% 58%,transparent 58%);cursor:row-resize}
+.work-body .split-panes>input:hover{--line:#235dd7}
+.work-body .field.choices>input:not([type=checkbox],[type=radio]),.work-body .field.choices>select{flex-basis:115px}
+.work-body .file-drop{border:1px dashed #adc1df;border-radius:9px;padding:12px}
+.file-drop.over{background:#eaf2ff}
+.work-body .picked-files .field{padding-bottom:8px}
+.work-body .picked-path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drag-grip{cursor:move;font-size:20px}
+.work-body .segments{gap:4px}
+.work-body .text-editor{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px;padding:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.text-editor ul{padding-left:20px}
+.plugin-modal,.option-menu,.tip-text{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px #172b4b24;color:var(--ink);font:inherit}
+.plugin-modal{padding:20px;margin:auto;width:min(640px,92vw);max-height:88vh}
+.plugin-modal .split{margin-bottom:18px}
+.plugin-modal.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(420px,92vw)}
+.plugin-modal::backdrop{background:#172c494d}
+.work-body .option-menu,.work-body .tip-text{inset:auto;margin:0;padding:6px;max-height:60vh;overflow:auto}
+.work-body .tip-text{max-width:280px;padding:10px}
+.work-body .option-menu button{display:block;border:0;width:100%;text-align:left}
+.work-body .feedback{display:flex;align-items:center;gap:8px;min-height:36px;overflow-wrap:anywhere}
+.work-body .feedback.badge{display:inline-flex;border-radius:16px;background:#eaf2ff;color:#174ca9;padding:3px 12px;min-height:26px}
+.feedback.empty{justify-content:center;color:var(--muted)}
+.feedback.notification{border-left:3px solid var(--blue);padding:8px 12px;background:#f3f7fe}
+.feedback.skeleton{background:linear-gradient(110deg,#f3f6fa,#e3ebf6,#f3f6fa);border-radius:8px}
+.descriptions{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;overflow-wrap:anywhere}
+.descriptions dt{color:var(--muted)}
+.work-body .descriptions dd{margin:0}
+.work-body .thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.work-body .thumbs img{object-fit:contain;width:110px;height:90px;border:1px solid var(--line);border-radius:8px}
+.work-body .picture{position:relative;width:fit-content;max-width:100%;overflow:hidden}
+.work-body .picture img{display:block;max-width:100%;max-height:42vh}
+.picture img[role],.thumbs img{cursor:zoom-in}
+.work-body img.comparison{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.crop-region{position:absolute;border:2px solid white;box-shadow:0 0 0 100vw #13234080;outline:1px solid #172948}
+.work-body .picture-tools:not(:empty){margin-top:8px}
+.work-body .picture-tools label.field{flex:1 1 42%;min-width:112px}
+.work-body .picture-tools+button{margin-top:8px}
+.work-body .photo-modal{width:min(1100px,93vw)}
+.zoom-scroll{max-height:70vh;overflow:auto;margin-top:10px}
+.zoom-scroll img{display:block;max-width:none}
+.work-body .plot,.unit>audio{display:block;width:100%}
+.work-body .plot-key{font-size:13px}
+.plot-key span{border-left:3px solid;padding-left:6px}
+.work-body .unit>button:only-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.work-body .tools>details>label{margin-inline:6px}
+.work-body .choice-tree{border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-height:265px;overflow:auto}
+.work-body .choice-tree summary{cursor:pointer}
+.work-body .choice-tree details,.work-body .choice-tree label{margin-left:12px}
+.work-body .choice-tree label{min-height:30px}
+.work-body .unit>.field-error{color:#ae2936;margin-top:4px}
+.work-body .unit>.stack+button{margin-top:8px}

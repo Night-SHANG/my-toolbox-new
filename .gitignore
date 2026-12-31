@@ -1,0 +1,11 @@
+/venvs/
+/venv/
+/user_profile.json
+/user_profile.json.bak
+/user_profile.json.*.corrupt
+/scripts_catalog.md
+/DELETE/
+*.lnk
+__pycache__/
+*.pyc
+
